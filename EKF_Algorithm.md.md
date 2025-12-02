@@ -158,7 +158,6 @@ If the IMU gives yaw only:
 
 `H = [0 0 0 0 0 1 0 0 ...]`
 
----
 
 ##  4. Computing the Innovation (Residual)
 
@@ -172,8 +171,6 @@ Formula:
 
 This tells us how wrong the prediction was.
 
----
-
 ##  5. Computing the Kalman Gain (K)
 
 The most critical part:
@@ -186,7 +183,6 @@ Mathematically:
 
 Kalman gain tells the filter how much to trust the sensor vs the prediction.
 
----
 
 ##  6. Updating the State Estimate
 
@@ -200,7 +196,6 @@ Formula:
 
 This moves the state toward the sensor reading.
 
----
 
 ## 7. Updating the Error Covariance
 
