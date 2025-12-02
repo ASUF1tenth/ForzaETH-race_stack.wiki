@@ -115,9 +115,9 @@ Subscribes to `/state_estimation/odom` and provides high-level vehicle state.
 `publish_tf=false` → EKF computes transforms but does _not_ broadcast them.
 ## **7. State Estimation Data Flow**
 
-`VESC Odom →                                                          
+` VESC Odom →                                                          
 `            \                                                        
-`            EKF → /state_estimation/odom → Car State Node            
+`              EKF → /state_estimation/odom → Car State Node            
 `           /                                                         
 `     IMU →                                                           
 
