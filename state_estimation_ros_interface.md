@@ -118,7 +118,7 @@ Subscribes to `/state_estimation/odom` and provides high-level vehicle state.
 ` VESC Odom →                                                          
 `            \                                                        
 `              EKF → /state_estimation/odom → Car State Node            
-`           /                                                         
+`                                                            /                                                         
 `     IMU →                                                           
 
 
