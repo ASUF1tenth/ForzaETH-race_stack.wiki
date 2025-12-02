@@ -17,8 +17,6 @@ The `predict()` function in `ekf.cpp` implements the **Process Model** (or **Mot
 - **Initial State Variables:** The function first extracts the current state variables from the `state_` vector, such as `roll`, `pitch`, `yaw`, `x_vel`, `y_vel`, `x_acc`, etc.
     
 
-    
-
 ### 2. State Transition (Transfer Function $\mathbf{A}$) Calculation
 
 The code constructs the **Transfer Function** , often denoted as $\mathbf{A}$. This matrix relates the change in the state to the current state variables over $\Delta t$. This calculation involves the non-linear kinematics of the vehicle (converting velocities from the body frame to positional changes in the world frame).
@@ -95,7 +93,6 @@ estimate_error_covariance_.noalias() += delta_sec * (*process_noise_covariance);
 - **$\mathbf{J} \mathbf{P} \mathbf{J}^T$**: Accounts for how the uncertainty in the old state maps to the new state through the linearized motion.
     
 - **$\mathbf{Q}$ (Process Noise)**: Represents the uncertainty introduced by the motion model itself (e.g., modeling errors, unmeasured forces). This value is crucial and is often configured via ROS parameters. The $\Delta t$ scaling helps ensure the noise accumulation is consistent with time.
----
 
 #  EKF Correction Step Analysis: The `correct()` Function
 
@@ -103,7 +100,6 @@ estimate_error_covariance_.noalias() += delta_sec * (*process_noise_covariance);
 The `correct()` function in `ekf.cpp` performs the **Measurement Update** of the Extended Kalman Filter (EKF).  
 Its goal is to correct the predicted state using incoming sensor measurements (IMU, odometry, etc.).
 
----
 
 ##  1. Selecting Which States to Update
 
@@ -123,7 +119,6 @@ The code extracts these indices:
 Result:  
 `update_indices = { StateMemberVx, StateMemberVy }` (example)
 
----
 
 ##  2. Building Sub-State and Sub-Measurement Vectors
 
@@ -141,8 +136,6 @@ These come from the **parent EKF full state**, but sliced to match the current s
     
 - `state_to_measurement_subset` → the H matrix (Jacobian)
     
-
----
 
 ##  3. Constructing the Measurement Matrix (H)
 
